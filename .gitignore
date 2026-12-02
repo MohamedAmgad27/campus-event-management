@@ -1,0 +1,30 @@
+# Compiled Java classes and archives
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# NetBeans build outputs & local user settings
+build/
+dist/
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# VS Code & Java Language Server metadata
+.vscode/
+*.code-workspace
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+#PDFs
+*.pdf
