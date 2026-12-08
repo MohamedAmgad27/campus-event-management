@@ -26,7 +26,6 @@ public class Event {
         this.policy = Objects.requireNonNull(policy);
     }
 
-    // Queries
     public int getId() { return id; }
     public String getTitle() { return title; }
     public LocalDateTime getDate() { return date; }
@@ -53,11 +52,9 @@ public class Event {
         return active(p).map(r -> r.getStatus() == s).orElse(false);
     }
 
-    // Entry points used by RegistrationService
     public RegistrationResult register(Participant p) { return finish(state.register(this, p)); }
     public RegistrationResult cancel(Participant p) { return finish(state.cancel(this, p)); }
 
-    // Helpers used by the State classes
     public void addRegistration(Participant p) {
         if (getAvailableSeats() <= 0) throw new IllegalStateException("No free seat");
         add(p, RegistrationStatus.CONFIRMED, "CONFIRMED");
@@ -69,11 +66,9 @@ public class Event {
         registrations.add(new Registration(nextRegistrationId++, p, status));
         queue(action, p);
     }
-    /** Marks the active record CANCELLED; history is kept. */
     public void removeRegistration(Participant p) {
         active(p).ifPresent(r -> { r.setStatus(RegistrationStatus.CANCELLED); queue("CANCELLED", p); });
     }
-    /** Promotes one waiting participant. Returns false if nobody could be promoted. */
     public boolean promoteWaitingParticipant() {
         if (state instanceof ClosedState || getAvailableSeats() <= 0) return false;
         Participant next = policy.selectNext(getWaitingList());
@@ -83,7 +78,6 @@ public class Event {
         return true;
     }
 
-    // Administration
     public RegistrationResult updateCapacity(int newCapacity) {
         if (newCapacity < 0 || newCapacity < getConfirmedCount())
             return RegistrationResult.fail("Capacity cannot be negative or below the confirmed count");
@@ -111,7 +105,6 @@ public class Event {
 
     private void fillSeats() { while (promoteWaitingParticipant()) { } }
 
-    // Observer subject
     public void attach(EventObserver o) { }
     public void detach(EventObserver o) { }
     public void notifyObservers(EventChange change) {
@@ -119,7 +112,6 @@ public class Event {
     private void queue(String action, Participant p) { 
         }
 
-    /** Recomputes the state first, then publishes, so observers see a consistent event. */
     private RegistrationResult finish(RegistrationResult result) {
         if (result.isSuccess() && !(state instanceof ClosedState))
             state = getAvailableSeats() > 0 ? new OpenState() : new FullState();

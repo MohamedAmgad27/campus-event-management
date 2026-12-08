@@ -66,7 +66,6 @@ public class EventController {
         return RegistrationResult.ok("Waiting list setting updated");
     }
 
-    // Read access for the views
     public List<Event> getEvents() { return manager.getEvents(); }
     public Participant getParticipant(int id) { return manager.getParticipant(id); }
     public List<String> getNotifications(int participantId) { return notifications.getNotifications(participantId); }

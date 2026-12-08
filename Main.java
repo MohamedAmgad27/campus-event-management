@@ -1,8 +1,10 @@
-import controller.*; import model.*; import service.*; import view.*;
+import controller.*;
+ import model.*;
+ import service.*;
+ import view.*;
 
 public class Main {
     public static void main(String[] args) {
-        // TODO (Proxy owner): give the proxy its RegistrationService if the constructor needs it
         IRegistrationService service = new RegistrationProxy();
         EventController controller = new EventController(service, new EventManager());
         ConsoleInput in = new ConsoleInput();

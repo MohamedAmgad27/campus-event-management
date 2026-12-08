@@ -1,8 +1,7 @@
 package view;
 
-import java.time.*; import java.time.format.*; import java.util.*;
-import model.*; import controller.*; import command.*; import service.*; import state.*; import strategy.*; import observer.*;
-
+import controller.*;
+ import model.*;
 public class ParticipantView {
     private final EventController controller;
     private final ConsoleInput in;
