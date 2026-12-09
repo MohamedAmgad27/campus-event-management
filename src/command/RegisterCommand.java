@@ -1,10 +1,14 @@
 package command;
 
 import java.util.Objects;
-import model.*;
-import service.IRegistrationService;
+import model.Event;
+import model.Participant;
+import model.RegistrationResult;
 
-/** Concrete command: register a participant for an event through the service (proxy) interface. */
+/**
+ * Concrete command: register a participant for an event through the service
+ * (proxy) interface.
+ */
 public class RegisterCommand implements Command {
     private final IRegistrationService service;
     private final Event event;

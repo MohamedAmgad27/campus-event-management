@@ -1,7 +1,12 @@
 package observer;
 
-import java.util.*;
-import model.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import model.Event;
+import model.Participant;
+import model.Registration;
 
 public class NotificationObserver implements EventObserver {
     private final Map<Integer, List<String>> inbox = new HashMap<>();
@@ -11,13 +16,16 @@ public class NotificationObserver implements EventObserver {
         Participant p = change.getParticipant();
         if (p != null) {
             String message = participantMessage(e, change.getAction());
-            if (message != null) sendNotification(p.getId(), message);
+            if (message != null)
+                sendNotification(p.getId(), message);
             return;
         }
         String message = eventMessage(e, change.getAction());
-        if (message == null) return;
+        if (message == null)
+            return;
         for (Registration r : e.getRegistrations())
-            if (r.isActive()) sendNotification(r.getParticipant().getId(), message);
+            if (r.isActive())
+                sendNotification(r.getParticipant().getId(), message);
     }
 
     public List<String> getNotifications(int participantId) {

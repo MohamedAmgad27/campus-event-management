@@ -1,10 +1,14 @@
 package command;
 
 import java.util.Objects;
-import model.*;
-import service.IRegistrationService;
+import model.Event;
+import model.Participant;
+import model.RegistrationResult;
 
-/** Concrete command: cancel a participant's confirmed or waitlisted registration through the service (proxy) interface. */
+/**
+ * Concrete command: cancel a participant's confirmed or waitlisted registration
+ * through the service (proxy) interface.
+ */
 public class CancelCommand implements Command {
     private final IRegistrationService service;
     private final Event event;

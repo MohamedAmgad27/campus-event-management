@@ -12,24 +12,24 @@ abstract class PriorityRegistrationPolicy implements RegistrationPolicy {
 
     PriorityRegistrationPolicy(ParticipantType preferredType) {
         promotionOrder = Comparator
-            .comparing((Registration registration) -> registration.getParticipant().getType() != preferredType)
-            .thenComparing(Registration::getRegistrationDate)
-            .thenComparingInt(Registration::getId);
+                .comparing((Registration registration) -> registration.getParticipant().getType() != preferredType)
+                .thenComparing(Registration::getRegistrationDate)
+                .thenComparingInt(Registration::getId);
     }
 
     @Override
     public boolean isEligible(Participant participant) {
         return participant != null && (participant.getType() == ParticipantType.STUDENT
-            || participant.getType() == ParticipantType.STAFF);
+                || participant.getType() == ParticipantType.STAFF);
     }
 
     @Override
     public Participant selectNext(List<Registration> waitingList) {
         return waitingList.stream()
-            .filter(registration -> registration.getStatus() == RegistrationStatus.WAITLISTED)
-            .filter(registration -> isEligible(registration.getParticipant()))
-            .min(promotionOrder)
-            .map(Registration::getParticipant)
-            .orElse(null);
+                .filter(registration -> registration.getStatus() == RegistrationStatus.WAITLISTED)
+                .filter(registration -> isEligible(registration.getParticipant()))
+                .min(promotionOrder)
+                .map(Registration::getParticipant)
+                .orElse(null);
     }
 }

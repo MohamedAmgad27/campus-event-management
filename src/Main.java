@@ -1,7 +1,8 @@
-import controller.*;
- import model.*;
- import service.*;
- import view.*;
+import controller.EventController;
+import model.EventManager;
+import view.AdminView;
+import view.ConsoleInput;
+import view.ParticipantView;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,7 +16,9 @@ public class Main {
             switch (in.number("Choice")) {
                 case 1 -> participant.run();
                 case 2 -> admin.manageEvents();
-                case 0 -> { return; }
+                case 0 -> {
+                    return;
+                }
                 default -> System.out.println("Unknown choice");
             }
         }

@@ -1,10 +1,15 @@
 package observer;
 
 import java.time.format.DateTimeFormatter;
-import java.util.*;
-import model.*;
+import java.util.ArrayList;
+import java.util.List;
+import model.Event;
+import model.Participant;
 
-/** Independent observer that records every committed change as a line in an audit log. */
+/**
+ * Independent observer that records every committed change as a line in an
+ * audit log.
+ */
 public class AuditLogObserver implements EventObserver {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private final List<String> logs = new ArrayList<>();
@@ -19,5 +24,7 @@ public class AuditLogObserver implements EventObserver {
                 e.getWaitingList().size()));
     }
 
-    public List<String> getLogs() { return List.copyOf(logs); }
+    public List<String> getLogs() {
+        return List.copyOf(logs);
+    }
 }
