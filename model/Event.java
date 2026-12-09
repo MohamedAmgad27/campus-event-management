@@ -105,18 +105,20 @@ public class Event {
 
     private void fillSeats() { while (promoteWaitingParticipant()) { } }
 
-    public void attach(EventObserver o) { }
-    public void detach(EventObserver o) { }
+    public void attach(EventObserver o) { if (o != null && !observers.contains(o)) observers.add(o); }
+    public void detach(EventObserver o) { observers.remove(o); }
     public void notifyObservers(EventChange change) {
+        for (EventObserver o : List.copyOf(observers)) o.update(this, change);
     }
-    private void queue(String action, Participant p) { 
+    private void queue(String action, Participant p) {
+        pending.add(new EventChange(action, p)); 
         }
 
     private RegistrationResult finish(RegistrationResult result) {
         if (result.isSuccess() && !(state instanceof ClosedState))
             state = getAvailableSeats() > 0 ? new OpenState() : new FullState();
         List<EventChange> changes = new ArrayList<>(pending);
-        // pending.clear();
+        pending.clear();
         if (result.isSuccess()) changes.forEach(this::notifyObservers);
         return result;
     }
