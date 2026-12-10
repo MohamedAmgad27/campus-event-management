@@ -12,6 +12,7 @@ import model.ParticipantType;
 import model.RegistrationResult;
 import observer.AuditLogObserver;
 import observer.NotificationObserver;
+import proxy.IRegistrationService;
 import strategy.RegistrationPolicy;
 import strategy.StaffPriorityPolicy;
 import strategy.StudentPriorityPolicy;

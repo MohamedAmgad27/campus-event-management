@@ -4,6 +4,7 @@ import java.util.Objects;
 import model.Event;
 import model.Participant;
 import model.RegistrationResult;
+import proxy.IRegistrationService;
 
 /**
  * Concrete command: register a participant for an event through the service
