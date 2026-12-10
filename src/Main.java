@@ -1,5 +1,7 @@
 import controller.EventController;
 import model.EventManager;
+import proxy.IRegistrationService;
+import proxy.RegistrationProxy;
 import view.AdminView;
 import view.ConsoleInput;
 import view.ParticipantView;

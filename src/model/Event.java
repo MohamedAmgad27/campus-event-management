@@ -8,6 +8,10 @@ import java.util.Objects;
 import java.util.Optional;
 import observer.EventChange;
 import observer.EventObserver;
+import state.ClosedState;
+import state.EventState;
+import state.FullState;
+import state.OpenState;
 import strategy.RegistrationPolicy;
 
 public class Event {
