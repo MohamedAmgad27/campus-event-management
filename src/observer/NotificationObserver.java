@@ -52,6 +52,7 @@ public class NotificationObserver implements EventObserver {
         return switch (action) {
             case "CAPACITY_CHANGED" -> "Capacity of " + title + " changed to " + e.getCapacity()
                     + " (" + e.getAvailableSeats() + " seats free).";
+            case "POLICY_CHANGED" -> "Registration priority policy for " + title + " changed.";
             case "CLOSED" -> "Registration for " + title + " has been closed.";
             case "REOPENED" -> "Registration for " + title + " has been reopened.";
             default -> null;
