@@ -6,8 +6,8 @@ import model.Participant;
 /**
  * Immutable description of one change on an event.
  * Actions used by Event: CONFIRMED, WAITLISTED, CANCELLED, PROMOTED,
- * CAPACITY_CHANGED, CLOSED, REOPENED. The participant is null for event-level
- * changes.
+ * CAPACITY_CHANGED, POLICY_CHANGED, CLOSED, REOPENED, REMOVED. The participant
+ * is null for event-level changes.
  */
 public class EventChange {
     private final String action;
