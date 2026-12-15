@@ -183,7 +183,18 @@ public class Event {
     }
 
     public void setPolicy(RegistrationPolicy policy) {
-        this.policy = Objects.requireNonNull(policy);
+        RegistrationPolicy nextPolicy = Objects.requireNonNull(policy);
+        if (this.policy.getClass() != nextPolicy.getClass()) {
+            this.policy = nextPolicy;
+            recordEventChange("POLICY_CHANGED");
+        }
+    }
+
+    public void recordEventChange(String action) {
+        queue(action, null);
+        List<EventChange> changes = new ArrayList<>(pending);
+        pending.clear();
+        changes.forEach(this::notifyObservers);
     }
 
     public void setWaitingListAllowed(boolean allowed) {
