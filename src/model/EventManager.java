@@ -19,6 +19,7 @@ public class EventManager {
             throw new IllegalArgumentException("Unknown event");
         if (e.hasActiveRegistrations())
             throw new IllegalArgumentException("Event has active registrations");
+        e.recordEventChange("REMOVED");
         events.remove(id);
     }
 
